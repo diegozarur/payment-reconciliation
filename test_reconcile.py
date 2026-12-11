@@ -17,5 +17,8 @@ class MerchantFee(unittest.TestCase):
     def test_decimal_rate_is_exact(self):
         self.assertEqual(merchant_fee_cents(3000, "1.15"), 35)
 
+    def test_negative_amount_rounds_half_away_from_zero(self):
+        self.assertEqual(merchant_fee_cents(-250, "1"), -3)
+
 if __name__ == "__main__":
     unittest.main()
